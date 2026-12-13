@@ -1,0 +1,14 @@
+# Local build outputs
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.o
+build/
+out/
+.vs/
+__pycache__/
+.venv/
+.env
+# Downloaded speech recognition models
+vosk-model-*/
