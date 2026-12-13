@@ -1,0 +1,19 @@
+name: C++ command parser
+on:
+  workflow_dispatch:
+  push:
+    paths: ['**', '.github/workflows/**']
+  pull_request:
+    paths: ['**', '.github/workflows/**']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: g++ -std=c++17 -Wall -Wextra src/CommandParser.cpp tests/parser.cpp -o /tmp/parser-test
+      - run: /tmp/parser-test
